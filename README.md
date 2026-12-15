@@ -2,7 +2,7 @@
 
 - **Current Release:** Beta 0.1
 - **Project Type:** Research Prototype
-**Initial Domain:** Physics — Damped Spring-Mass System
+- **Initial Domain:** Physics — Damped Spring-Mass System
 
 > An evidence-centred research prototype for system identification, mathematical modelling, parameter estimation, and independent validation.
 
@@ -37,9 +37,9 @@ The first demonstrator investigates a damped spring-mass system.
 
 The governing equation is:
 
-\[
+$$
 m\ddot{x}+c\dot{x}+kx=F(t)
-\]
+$$
 
 Where:
 
