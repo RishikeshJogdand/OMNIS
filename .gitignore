@@ -1,8 +1,30 @@
-.venv/
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# Testing and coverage
 .pytest_cache/
-.DS_Store
+.coverage
+.coverage.*
+htmlcov/
+
+# Environment variables
 .env
+.env.*
+
+# macOS
+.DS_Store
+
+# Editor backups
+*.save
+*.swp
+*~
+
+# Generated research outputs
 research_results/*.csv
 research_results/*.png
