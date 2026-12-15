@@ -1,306 +1,194 @@
 # OMNIS — Universal System Understanding Intelligence
 
-- **Current Release:** Beta 0.1
-- **Project Type:** Research Prototype
-- **Initial Domain:** Physics — Damped Spring-Mass System
+- **Current release:** Beta 0.1
+- **Project type:** Research prototype
+- **Initial domain:** Physics — damped spring-mass system
 
 > An evidence-centred research prototype for system identification, mathematical modelling, parameter estimation, and independent validation.
 
----
+OMNIS is an independent research initiative exploring a reusable architecture for investigating unfamiliar scientific and engineering systems. Its long-term vision includes observation, structural analysis, hypothesis testing, experiment planning, mathematical modelling, and independent validation.
 
-## 1. Overview
+**Research boundary:** Beta 0.1 is an early synthetic-physics demonstrator. It does not demonstrate universal intelligence, real-world system reconstruction, autonomous hypothesis generation, or cross-domain generalisation.
 
-OMNIS is a research initiative exploring how an intelligent system can investigate unfamiliar systems, construct mathematical models, estimate unknown parameters, and validate its conclusions using independent evidence.
+## Beta 0.1 demonstrator
 
-The long-term objective is to develop a reusable architecture for system understanding across multiple domains.
+The initial system is a simulated damped spring-mass model:
 
-Beta 0.1 is an initial research demonstrator focused on a simulated damped spring-mass system. It establishes a foundation for evidence-based modelling, parameter estimation, and independent prediction validation.
-
-**Important:** OMNIS's broader universal intelligence and autonomous investigation goals are research objectives. They are not all implemented in this release.
-
-## 2. Research Objectives
-
-The long-term research direction includes:
-
-- System observation and evidence collection.
-- Mathematical modelling of observed behaviour.
-- Parameter estimation and identifiability analysis.
-- Independent model validation.
-- Experiment design and comparison.
-- Evidence-based reasoning and hypothesis investigation.
-- Reusable capabilities for future domain adapters.
-- Hybrid autonomy with human oversight for consequential actions.
-
-## 3. Beta 0.1 Demonstrator
-
-The first demonstrator investigates a damped spring-mass system.
-
-The governing equation is:
-
-$$
+\[
 m\ddot{x}+c\dot{x}+kx=F(t)
-$$
+\]
 
-Where:
+| Parameter | Synthetic benchmark |
+|---|---:|
+| Mass | 2.0 kg |
+| Damping coefficient | 0.8 N·s/m |
+| Spring stiffness | 20.0 N/m |
 
-| Parameter | Description | Benchmark value |
-|---|---|---:|
-| \(m\) | Mass | 2.0 kg |
-| \(c\) | Damping coefficient | 0.8 N·s/m |
-| \(k\) | Spring stiffness | 20.0 N/m |
-| \(F(t)\) | Applied external force | Time-dependent |
-| \(x(t)\) | Displacement | Observed output |
+The estimator receives time, force, and displacement observations and estimates the underlying parameters.
 
-The benchmark uses known simulation parameters to evaluate whether the estimation and validation pipeline can recover the underlying system behaviour.
+### Implemented capabilities
 
-## 4. Architecture
+- Damped spring-mass simulation and synthetic observation generation.
+- Configurable measurement noise.
+- Nonlinear parameter estimation using SciPy.
+- Independent prediction validation on separately generated synthetic observations.
+- Parameter uncertainty, correlation, and identifiability diagnostics.
+- Multi-frequency excitation comparison.
+- Repeated-trial robustness analysis.
+- Residual and initial-condition investigations.
 
-The current experimental pipeline follows four main stages:
+## Implemented pipeline
 
 ```text
-Spring-Mass Simulator
-         |
-         v
-  Physics Observer
-         |
-         v
- Parameter Estimator
-         |
-         v
- Independent Validator
-         |
-         v
-  Validation Metrics
+Synthetic spring-mass system
+            |
+            v
+      Physics simulator
+            |
+            v
+       Physics observer
+      (controlled noise)
+            |
+            v
+     Parameter estimator
+       (SciPy least squares)
+            |
+            v
+    Independent validator
+            |
+            v
+      Research diagnostics
+  (errors, identifiability,
+   correlations, robustness)
 ```
 
-### Core Components
+This describes the Beta 0.1 implementation. The broader OMNIS reasoning architecture is a future research objective.
 
-| Component | Responsibility |
-|---|---|
-| Simulator | Generates spring-mass system behaviour |
-| Observer | Collects observations and adds controlled noise |
-| Parameter Estimator | Estimates mass, damping, and stiffness |
-| Validator | Evaluates predictions against a separate synthetic experiment |
+## Recorded validation results
 
-## 5. Implemented Capabilities
+A fresh-clone validation was completed in a Python 3.14.2 environment.
 
-### System Simulation
+| Metric | Recorded result |
+|---|---:|
+| Automated tests | 28 passed |
+| Estimated mass | 1.997580 kg |
+| Estimated damping | 0.800599 N·s/m |
+| Estimated stiffness | 19.975774 N/m |
+| Prediction RMSE | 0.00050574 m |
+| Prediction MAE | 0.00040234 m |
 
-- Damped spring-mass mathematical model.
-- Numerical integration using SciPy.
-- Multi-frequency external force excitation.
-- Configurable simulation duration and sampling rate.
+These results describe performance on the project's synthetic benchmark. They should not be interpreted as evidence of equivalent real-world performance.
 
-### Observation
+### Experiment comparison and robustness
 
-- Time-series data collection.
-- Controlled Gaussian noise.
-- Reproducible observations using random seeds.
-- CSV data export.
+In the tested synthetic setup, the multi-frequency experiment produced a lower mean condition number and improved mean recovery errors for damping and stiffness. Mass recovery was effectively unchanged, while residual RMSE was slightly higher.
 
-### Parameter Estimation
+Across 20 paired noise-seed trials, the multi-frequency setup had lower mean parameter error in 16 trials. This is an initial controlled investigation, not a general claim that multi-frequency excitation is always superior.
 
-- Estimates mass, damping, and stiffness.
-- Uses `scipy.integrate.solve_ivp` for numerical simulation.
-- Uses `scipy.optimize.least_squares` for parameter fitting.
-- Calculates residual root mean square error (RMSE).
-- Provides approximate parameter uncertainty estimates.
-- Calculates Jacobian singular values and condition number.
-- Examines parameter correlations.
+The uncertainty diagnostics also exposed inadequate approximate confidence-interval coverage for some parameters. Further statistical calibration is required.
 
-### Independent Validation
+## Technology
 
-- Uses a separate synthetic test experiment.
-- Changes excitation frequencies and initial displacement.
-- Uses an independent noise seed.
-- Evaluates prediction performance using RMSE and mean absolute error (MAE).
+- **Language:** Python
+- **Numerical and scientific computing:** NumPy, SciPy
+- **Data analysis:** Pandas
+- **Visualisation:** Matplotlib
+- **Testing:** Pytest
 
-### Research and Diagnostics
-
-- Multi-frequency experiment comparison.
-- Repeated-trial robustness analysis.
-- Residual analysis and decomposition.
-- Initial-condition investigation.
-- Parameter identifiability diagnostics.
-
-## 6. Technology Stack
-
-| Category | Technology |
-|---|---|
-| Programming Language | Python |
-| Numerical Computing | NumPy |
-| Scientific Computing | SciPy |
-| Data Analysis | Pandas |
-| Visualisation | Matplotlib |
-| Testing | Pytest |
-| Development Environment | VS Code |
-
-## 7. Repository Structure
+## Repository structure
 
 ```text
 OMNIS/
-│
 ├── core/
-│   ├── parameter_estimator.py
-│   └── validator.py
-│
 ├── domains/
-│   ├── __init__.py
 │   └── physics/
-│       ├── __init__.py
-│       ├── simulator.py
-│       └── observer.py
-│
 ├── experiments/
-│   ├── __init__.py
 │   └── spring_mass/
-│       ├── __init__.py
-│       ├── collect_data.py
-│       ├── collect_experiment_b.py
-│       ├── compare_experiments.py
-│       ├── initial_displacement_test.py
-│       ├── initial_velocity_experiment.py
-│       ├── known_initial_state_test.py
-│       ├── noise_vs_residuals.py
-│       ├── plot_residual_decomposition.py
-│       ├── repeated_decomposition.py
-│       ├── residual_analysis.py
-│       ├── residual_decomposition.py
-│       ├── robustness_analysis.py
-│       ├── validate_model.py
-│       └── visualize.py
-│
 ├── docs/
 │   ├── project-charter.md
-│   └── research-specification.md
-│
+│   ├── research-specification.md
+│   └── architecture.md
 ├── tests/
-│   ├── test_observer.py
-│   ├── test_parameter_estimator.py
-│   ├── test_simulator.py
-│   └── test_validator.py
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
+└── requirements.txt
 ```
 
-Generated research outputs are excluded from version control through `.gitignore`.
-
-## 8. Installation
-
-### Step 1 — Clone the repository
+## Installation
 
 ```bash
 git clone https://github.com/RishikeshJogdand/OMNIS.git
 cd OMNIS
-```
 
-### Step 2 — Create a virtual environment
-
-```bash
 python3 -m venv .venv
-```
-
-### Step 3 — Activate the environment
-
-For macOS and Linux:
-
-```bash
 source .venv/bin/activate
-```
 
-### Step 4 — Install dependencies
-
-```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## 9. Running the Demonstrator
+## Run the demonstrator
 
-### Step 1 — Collect Observations
+Generate the baseline observations:
 
 ```bash
 python -m experiments.spring_mass.collect_data
 ```
 
-This generates simulated observations and saves the training data under `research_results/`.
-
-### Step 2 — Estimate Parameters and Validate
+Estimate parameters and validate predictions:
 
 ```bash
 python -m experiments.spring_mass.validate_model
 ```
 
-This estimates system parameters and evaluates predictions against a separate synthetic experiment.
-
-## 10. Testing
-
-Run the test suite:
+Run automated tests:
 
 ```bash
 python -m pytest -v
 ```
 
-**Recorded Beta 0.1 development test results:**
+Run the multi-frequency comparison:
 
-| Metric | Recorded result |
-|---|---:|
-| Tests passed | 28 |
-| Overall test coverage | 79% |
+```bash
+python -m experiments.spring_mass.collect_experiment_b
+python -m experiments.spring_mass.compare_experiments
+```
 
-These figures describe a recorded development test run. They are not a guarantee of performance across real-world systems.
+Run repeated-trial robustness analysis:
 
-## 11. Research Limitations
+```bash
+python -m experiments.spring_mass.robustness_analysis
+```
 
-Beta 0.1 has important limitations:
+Generated research outputs are excluded from version control by the current ignore rules.
 
-1. The demonstrator uses a predefined mathematical model.
-2. The simulator generates synthetic observations rather than real-world sensor measurements.
-3. The estimator assumes zero initial velocity.
-4. Parameter uncertainty estimates are approximate.
-5. Independent validation is performed on another synthetic experiment using the same underlying benchmark parameters.
-6. Automated hypothesis generation and autonomous experiment selection are not implemented.
-7. Universal cross-domain system understanding has not been demonstrated.
+## Known limitations
 
-These limitations define the current research boundary and should not be confused with completed capabilities.
+1. The demonstrator uses a predefined mathematical model and synthetic data.
+2. The production estimator assumes zero initial velocity.
+3. Unknown initial conditions are not fully estimated as parameters.
+4. Uncertainty intervals are approximate and require further calibration.
+5. Mass and stiffness remain strongly coupled in the tested experiments.
+6. Residual structure and model assumptions require further study.
+7. No real-world experimental validation has been established.
+8. Automated hypothesis generation and autonomous experiment selection are not implemented.
+9. Cross-domain system understanding has not been demonstrated.
 
-## 12. Research Roadmap
+## Research roadmap
 
-Potential future research directions include:
+Potential future investigations include improved unknown-initial-condition estimation, uncertainty calibration, broader robustness testing, additional physical-system demonstrators, automated experiment selection, and reusable domain adapters.
 
-- Improving estimation when initial conditions are unknown.
-- Expanding identifiability and uncertainty analysis.
-- Investigating automated experiment selection.
-- Introducing additional physical-system demonstrators.
-- Exploring reusable domain adapters.
-- Developing evidence-based hypothesis generation.
-- Investigating hybrid autonomy with human approval for consequential actions.
+These are research directions, not implemented Beta 0.1 capabilities or guaranteed release commitments.
 
-Roadmap items are proposed research directions, not current release features.
-
-## 13. Documentation
-
-Project documentation:
+## Documentation and release
 
 - [Project Charter](docs/project-charter.md)
 - [Research Specification](docs/research-specification.md)
+- [System Architecture](docs/architecture.md)
+- [OMNIS Beta 0.1 Release](https://github.com/RishikeshJogdand/OMNIS/releases/tag/v0.1.0-beta)
 
-## 14. Research Integrity and Safety
+## Research integrity and safety
 
-OMNIS is being developed as an evidence-centred research project.
-
-Its conclusions should be supported by observations, explicit assumptions, reproducible experiments, and independent validation.
-
-Future autonomous capabilities should retain human approval for consequential or physical actions.
-
-## 15. License
-
-No open-source license has been selected yet. All rights are reserved by default until a license is added.
+OMNIS aims to separate observations from assumptions, hypotheses from conclusions, and demonstrated capabilities from future objectives. Future workflows involving consequential physical experiments or external actions require human approval.
 
 ---
 
-**OMNIS — Towards Evidence-Based System Understanding**
-
-*Research first. Evidence before conclusions.*
+**Understand through evidence. Test through experiments. Validate independently.**
